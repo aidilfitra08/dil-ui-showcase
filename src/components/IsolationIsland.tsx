@@ -12,7 +12,7 @@ export default function IsolationIsland() {
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="primary">React Island · client:visible</Badge>
-          <Badge variant="success">Scoped dil-ui@0.3.0</Badge>
+          <Badge variant="success">Scoped dil-ui@1.0.0</Badge>
         </div>
         <h2 className="text-xl font-bold">
           Inside ThemeProvider ({preset})

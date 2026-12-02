@@ -76,7 +76,7 @@ const CAROUSEL_SLIDES: MediaCarouselItem[] = [
 ];
 
 const INITIAL_TERMINAL_LINES: TerminalLine[] = [
-  { id: 1, type: "system", text: "dil-ui@0.3.0 interactive console (Astro 5 + React 19)" },
+  { id: 1, type: "system", text: "dil-ui@1.0.0 interactive console (Astro 5 + React 19)" },
   { id: 2, type: "output", text: 'Type "help", "presets", "theme", "version", or "clear".' },
 ];
 
@@ -167,7 +167,7 @@ function ShowcaseInner({
 
   return (
     <div className="showcase-shell">
-      <header className="sticky top-0 z-40 border-b border-[var(--dil-color-border)] bg-[var(--dil-color-surface)]">
+      <header className="sticky top-0 z-40 border-b border-[var(--dil-color-border)] bg-[var(--dil-color-overlay)] backdrop-blur-md">
         <NeoNavbar
           brand={
             <a
@@ -178,7 +178,7 @@ function ShowcaseInner({
                 dil-ui
               </span>
               <span className="text-xs font-medium text-[var(--dil-color-muted-text)]">
-                v0.3.0
+                v1.0.0
               </span>
             </a>
           }
@@ -196,7 +196,7 @@ function ShowcaseInner({
           <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
             <div className="min-w-0 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="primary">dil-ui@0.3.0</Badge>
+                <Badge variant="primary">dil-ui@1.0.0</Badge>
                 <Badge variant="success">Astro 5 + React 19 Verified</Badge>
                 <Badge variant="outline">WCAG AA ≥ 4.5:1</Badge>
               </div>
@@ -206,11 +206,11 @@ function ShowcaseInner({
               <p className="max-w-2xl text-base leading-relaxed text-[var(--dil-color-muted-text)] sm:text-lg">
                 This standalone Astro application installs{" "}
                 <code className="showcase-mono rounded bg-[var(--dil-color-surface-subtle)] px-1.5 py-0.5 text-sm text-[var(--dil-color-text)]">
-                  dil-ui@0.3.0
+                  dil-ui@1.0.0
                 </code>{" "}
-                directly from npm to verify SSR token output, scoped styles, portals,
-                and keyboard accessibility outside Next.js ahead of{" "}
-                <strong>v1.0.0</strong>.
+                directly from npm—showcasing SSR token output, scoped styles, portals,
+                AI-ready <code className="showcase-mono">llms.txt</code> docs, and
+                keyboard accessibility outside Next.js.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -324,29 +324,27 @@ function ShowcaseInner({
               </div>
             </Card>
 
-            <div className="min-w-0">
-              <ThemeScope theme={nestedPreset} mode="dark">
-                <Card padding="lg" className="flex h-full flex-col justify-between gap-4">
-                  <div className="space-y-2">
-                    <Badge variant="primary">Nested ThemeScope</Badge>
-                    <h3 className="showcase-heading text-lg font-bold">
-                      Isolated &quot;{nestedPreset}&quot; (dark) inside &quot;{preset}&quot;
-                    </h3>
-                    <p className="text-sm text-[var(--dil-color-muted-text)]">
-                      Components inside{" "}
-                      <code className="showcase-mono">&lt;ThemeScope&gt;</code> resolve
-                      their own tokens without mutating the outer provider.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Button type="button" size="sm" variant="primary">
-                      Scoped Primary
-                    </Button>
-                    <Badge variant="success">Isolated</Badge>
-                  </div>
-                </Card>
-              </ThemeScope>
-            </div>
+            <ThemeScope theme={nestedPreset} mode="dark" className="min-w-0">
+              <Card padding="lg" className="flex h-full flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <Badge variant="primary">Nested ThemeScope</Badge>
+                  <h3 className="showcase-heading text-lg font-bold">
+                    Isolated &quot;{nestedPreset}&quot; (dark) inside &quot;{preset}&quot;
+                  </h3>
+                  <p className="text-sm text-[var(--dil-color-muted-text)]">
+                    Components inside{" "}
+                    <code className="showcase-mono">&lt;ThemeScope&gt;</code> resolve
+                    their own tokens without mutating the outer provider.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button type="button" size="sm" variant="primary">
+                    Scoped Primary
+                  </Button>
+                  <Badge variant="success">Isolated</Badge>
+                </div>
+              </Card>
+            </ThemeScope>
           </div>
         </section>
 
@@ -392,7 +390,7 @@ function ShowcaseInner({
 
               <div className="space-y-2 border-t border-[var(--dil-color-border)] pt-4">
                 <h3 className="showcase-heading text-base font-bold">
-                  Badge Variants (v0.3.0 Semantic Status)
+                  Badge Variants (Semantic Status)
                 </h3>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="primary">Primary</Badge>
@@ -413,10 +411,10 @@ function ShowcaseInner({
                 Informational status updates render with polite announcement semantics.
               </Alert>
               <Alert variant="success" title="Success · role=status">
-                dil-ui@0.3.0 installed cleanly from npm with full TypeScript types.
+                dil-ui@1.0.0 installed cleanly from npm with full TypeScript types.
               </Alert>
               <Alert variant="warning" title="Warning · role=alert">
-                Review breaking-change freeze checklist before tagging 1.0.0.
+                Remember to import dil-ui/styles.css once in your root layout.
               </Alert>
               <Alert variant="danger" title="Danger · role=alert">
                 Validation failure banners maintain ≥ 4.5:1 contrast in every preset.
@@ -514,10 +512,10 @@ function ShowcaseInner({
                     description="Added editorial preset, semantic Badge variants, and MediaCarousel."
                   />
                   <TimelineItem
-                    status="active"
-                    title="1.0.0 Gate — Second Consumer (Astro 5 + React 19)"
-                    timestamp="In Progress"
-                    description="Verifying public API ergonomics across a second framework before freezing."
+                    status="completed"
+                    title="1.0.0 — Stable Public API, llms.txt & Multi-Framework Ready"
+                    timestamp="Dec 2026"
+                    description="Verified in Next.js 16 and Astro 5, shipping AI-readable llms.txt and stable React 19 primitives."
                   />
                 </Timeline>
               </Card>
@@ -567,7 +565,7 @@ function ShowcaseInner({
                 <TextArea
                   id="demo-notes"
                   rows={3}
-                  defaultValue="Validating dil-ui@0.3.0 public exports and CSS isolation in Astro."
+                  defaultValue="Running dil-ui@1.0.0 public exports and CSS isolation in Astro."
                 />
               </div>
             </div>
@@ -747,7 +745,7 @@ function ShowcaseInner({
               <div className="space-y-3">
                 <Badge variant="outline">Intrinsic ch width</Badge>
                 <div className="showcase-mono text-xl font-bold text-[var(--dil-color-primary-text)]">
-                  <Typewriter text="dil-ui@0.3.0 ready" />
+                  <Typewriter text="dil-ui@1.0.0 ready" />
                 </div>
                 <p className="text-sm text-[var(--dil-color-muted-text)]">
                   Typewriter computes its own intrinsic character width natively —
@@ -766,7 +764,7 @@ function ShowcaseInner({
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[var(--dil-color-muted-text)] sm:px-6">
           <p>
             Built with <strong>Astro 5</strong> + <strong>React 19</strong>{" "}
-            consuming <code className="showcase-mono">dil-ui@0.3.0</code> from npm.
+            consuming <code className="showcase-mono">dil-ui@1.0.0</code> from npm.
           </p>
           <div className="flex items-center gap-4">
             <a

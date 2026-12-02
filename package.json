@@ -15,7 +15,7 @@
     "@astrojs/react": "^4.2.7",
     "@tailwindcss/vite": "^4.1.14",
     "astro": "^5.14.1",
-    "dil-ui": "0.3.0",
+    "dil-ui": "^1.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "tailwindcss": "^4.1.14"

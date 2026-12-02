@@ -7,7 +7,7 @@ import {
   isPresetId,
 } from "./showcase-data.ts";
 
-test("PRESET_META exposes all four dil-ui 0.3.0 built-in presets", () => {
+test("PRESET_META exposes all four dil-ui 1.0.0 built-in presets", () => {
   assert.deepEqual(
     PRESET_META.map((preset) => preset.id),
     ["editorial", "neobrutalism", "glassmorphism", "retroterminal"],
@@ -22,7 +22,7 @@ test("evaluateTerminalCommand handles help, version, presets, theme, clear, and 
   assert.match(help.output, /presets/);
 
   const version = evaluateTerminalCommand("version", "editorial", "dark");
-  assert.match(version.output, /0\.3\.0/);
+  assert.match(version.output, /1\.0\.0/);
 
   const theme = evaluateTerminalCommand("theme", "neobrutalism", "dark");
   assert.match(theme.output, /neobrutalism/);

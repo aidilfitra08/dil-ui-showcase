@@ -1,6 +1,6 @@
 # dil-ui Showcase (Astro 5 + React 19)
 
-Standalone external consumer and interactive documentation site for [`dil-ui`](https://www.npmjs.com/package/dil-ui) (`0.3.0`), built with **Astro 5**, **React 19 islands**, and **Tailwind CSS v4**.
+Standalone external consumer and interactive documentation site for [`dil-ui`](https://www.npmjs.com/package/dil-ui) (`1.0.0`), built with **Astro 5**, **React 19 islands**, and **Tailwind CSS v4**.
 
 ## Purpose
 

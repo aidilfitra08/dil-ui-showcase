@@ -11,7 +11,7 @@
     <path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420"/>
   </g>
   <rect x="64" y="56" width="672" height="308" rx="16" fill="#0b1220" fill-opacity="0.72" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>
-  <text x="104" y="114" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2">DIL-UI 0.3.0 · TOKEN SYSTEM</text>
+  <text x="104" y="114" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="2">DIL-UI 1.0.0 · TOKEN SYSTEM</text>
   <text x="104" y="156" fill="#f8fafc" font-family="Georgia, serif" font-size="32" font-weight="700">Four Built-in Theme Presets</text>
   <g transform="translate(104, 194)">
     <rect width="136" height="122" rx="10" fill="#fafaf8" stroke="#1d4ed8" stroke-width="2"/>

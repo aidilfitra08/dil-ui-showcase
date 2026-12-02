@@ -72,7 +72,7 @@ export function evaluateTerminalCommand(
     case "version":
       return {
         clear: false,
-        output: "dil-ui@0.3.0 running inside Astro 5 + React 19 islands",
+        output: "dil-ui@1.0.0 running inside Astro 5 + React 19 islands",
       };
     case "presets":
       return {
