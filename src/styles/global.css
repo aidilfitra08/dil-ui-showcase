@@ -1,0 +1,43 @@
+@import "dil-ui/styles.css";
+@import "tailwindcss";
+
+:root {
+  --showcase-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --showcase-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --showcase-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--showcase-sans);
+}
+
+.showcase-shell {
+  min-height: 100vh;
+  background-color: var(--dil-color-background);
+  background-image: var(--dil-effect-page-background, none);
+  color: var(--dil-color-text);
+  font-family: var(--dil-font-family, var(--showcase-sans));
+}
+
+[data-dil-theme="neobrutalism"] .showcase-shell {
+  background-size: 24px 24px;
+}
+
+.showcase-heading {
+  font-family: var(--dil-font-heading, var(--showcase-serif));
+}
+
+.showcase-mono {
+  font-family: var(--dil-font-mono, var(--showcase-mono));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

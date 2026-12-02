@@ -1,0 +1,98 @@
+# dil-ui
+
+> Multi-theme React 19 UI component library with component-scoped CSS (`:where(.dil-ui-scope)`), SSR-ready CSS variables, WCAG AA (>= 4.5:1) contrast tokens, and four built-in theme presets.
+
+## Quick Setup
+
+1. Install (`react` and `react-dom` `^19.2.5` are peer dependencies):
+   ```sh
+   npm install dil-ui
+   ```
+2. Import the scoped stylesheet **once** at your app entry (root layout in Next.js/Astro, `main.tsx` in Vite):
+   ```tsx
+   import "dil-ui/styles.css";
+   ```
+3. Wrap your application (or island) in `ThemeProvider`:
+   ```tsx
+   import { ThemeProvider, Button, Card } from "dil-ui";
+
+   export function App() {
+     return (
+       <ThemeProvider theme="editorial" mode="system">
+         <Card padding="lg">
+           <Button variant="primary">Save</Button>
+         </Card>
+       </ThemeProvider>
+     );
+   }
+   ```
+
+## Built-in Theme Presets & Modes
+
+- **Presets (`ThemeName` in `themeRegistry`):** `"editorial"` | `"neobrutalism"` | `"glassmorphism"` | `"retroterminal"`
+  - Also exported individually: `editorialTheme`, `neoBrutalismTheme`, `glassmorphismTheme`, `retroTerminalTheme`
+  - Custom themes: pass a `Theme` object (`{ name, light: ThemeTokens, dark: ThemeTokens }`) to `ThemeProvider` or `ThemeScope`.
+- **Modes (`ThemeMode`):** `"system"` | `"light"` | `"dark"`
+- **DOM attributes emitted by `ThemeProvider` and portal wrappers:** `data-dil-theme="<name>"` and `data-dil-mode="light|dark"`
+- **Nested themes:** Use `<ThemeScope theme="retroterminal" mode="dark">` to isolate a subtree without affecting outer scopes.
+- **Hook:** `useTheme()` returns `{ theme, mode, resolvedMode, tokens }`.
+
+## CSS Design Tokens (Consume Instead of Duplicating Palettes)
+
+- Surfaces & ink: `--dil-color-background`, `--dil-color-surface`, `--dil-color-surface-subtle`, `--dil-color-text`, `--dil-color-border`, `--dil-color-overlay`, `--dil-color-paper`, `--dil-color-ink`
+- Semantic fills: `--dil-color-primary`, `--dil-color-secondary`, `--dil-color-success`, `--dil-color-warning`, `--dil-color-danger`, `--dil-color-info`, `--dil-color-muted`
+- Text on filled controls (>= 4.5:1): `--dil-color-{tone}-foreground`
+- Text/icons on `background`/`surface` (>= 4.5:1): `--dil-color-{tone}-text`
+- Typography: `--dil-font-family`, `--dil-font-heading`, `--dil-font-mono`, `--dil-font-{xs|sm|md|lg|xl|2xl}`, `--dil-font-weight-{regular|medium|semibold|bold}`
+- Shape & elevation: `--dil-radius-{xs|sm|md|lg|xl|2xl}`, `--dil-shadow-{xs|sm|md|lg|xl|2xl}`, `--dil-spacing-{xs|sm|md|lg|xl|2xl}`
+- Effects: `--dil-effect-backdrop-blur`, `--dil-effect-page-background`, `--dil-effect-glow`, `--dil-effect-grid`, `--dil-effect-scanline`
+
+## Exported Components
+
+### Actions
+- `Button`: `variant` = `"primary" | "secondary" | "success" | "warning" | "danger" | "info" | "muted" | "outline" | "ghost" | "terminal"`; `size` = `"xs" | "sm" | "md" | "lg" | "xl" | "2xl"`; polymorphic `as` prop (e.g. `as="a"` or `as={Link}`).
+- `IconButton`: same `variant` & `size` options; accepts `icon` or `children`; always provide `aria-label`.
+
+### Data Display
+- `Card`: `padding` = `"none" | "sm" | "md" | "lg"`; automatically applies `--dil-effect-backdrop-blur`.
+- `Badge`: `variant` = `"primary" | "secondary" | "outline" | "success" | "warning" | "danger"`.
+- `MediaCarousel`: keyboard- & touch-accessible gallery (`ArrowLeft`, `ArrowRight`, `Home`, `End`); props: `items: { id?, src, alt, caption? }[]`, `label`, `defaultIndex`, `index`, `onIndexChange`, `loop`, `showIndicators`, `showCounter`, `renderSlide` (for Next.js `<Image>` or custom media), `previousLabel`, `nextLabel`.
+- `Avatar`: `src`, `alt`, `fallback`.
+- `List`, `ListItem`: semantic lists with marker/spacing options.
+- `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmptyContent`, `DataTable`: styled tables & sortable/paginated `DataTable`.
+- `ChartContainer`, `ChartGrid`, `ChartLegend`, `ChartLegendContent`, `ChartTooltip`, `ChartTooltipContent`, `ChartXAxis`, `ChartYAxis` (+ Recharts primitives re-exported).
+- `Timeline`, `TimelineItem`: vertical/horizontal activity & stepper timelines (`status`: `"completed" | "active" | "queued" | "default"`).
+
+### Feedback
+- `Alert`: `variant` = `"info" | "success" | "warning" | "danger"`; optional `title`, `icon`; auto-sets `role="status"` (`info`/`success`) or `role="alert"` (`warning`/`danger`).
+- `Progress`: `value`, `max`, `size` (`"sm" | "md" | "lg"`), `label`, `showValue`.
+- `Spinner`: `size` (`"sm" | "md" | "lg"`).
+- `Skeleton`: loading placeholder block.
+- `ToastProvider`, `useToast`, `ToastViewport`: toast notification system.
+
+### Forms & Data Entry
+- `Label`, `Input`, `TextArea`, `Select` (`options?: string[]` or `<option>` children), `Checkbox`, `Radio`, `Switch`.
+- `Slider`: `value`/`defaultValue` (`number[]`), `min`, `max`, `step`, `onValueChange`, `onValueCommit`.
+- `FileInput`: `label`, `multiple`, `maxFiles` (enforced for picker and drag-and-drop), `helperText`, `errorMessage`, `onFilesChange`, `showPreview`.
+- Pickers: `Combobox`, `MultiSelect`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `MonthPicker`, `TimePicker`, `TimeRangePicker`.
+
+### Navigation & Overlays
+- `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`: `type="single" | "multiple"`, `collapsible`.
+- `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`.
+- `Dialog`, `DialogTrigger`, `DialogContent`, `DialogOverlay`, `DialogClose`, `DialogTitle`, `DialogDescription`: portals preserve active theme scope and restore focus on Escape; use `asChild` on `DialogTrigger`/`DialogClose` when wrapping a `Button`.
+- `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`, `PopoverClose`: Floating UI positioned popover with themed portal.
+- `Tooltip`, `TooltipTrigger`, `TooltipContent`: accessible hover/focus tooltip with themed portal.
+- `NeoNavbar`, `NeoSidebar`, `LoadingBar`, `PatternBackground`.
+
+### Effects
+- `Terminal`: `lines: { id?, text, type?: "command" | "system" | "output" }[]`, `terminalTitle`, `prompt`, `followOutput`, controlled `command`/`onCommandChange`/`onCommandSubmit`, `inputProps`.
+- `Typewriter`: `text` (computes intrinsic `ch` width natively), `speed`, `loop`.
+- `Counter`, `GradientText`, `Marquee`, `TextHover`.
+
+## Common Pitfalls for AI Agents
+
+- Use `variant="danger"` (not `"destructive"` or `"error"`) on `Button`, `Badge`, and `Alert`.
+- Always import `"dil-ui/styles.css"` once; do not duplicate theme color hex values in host CSS — consume `--dil-color-*` variables directly.
+- In Next.js App Router, keep `import "dil-ui/styles.css"` in a Server Layout and put interactive components / `ThemeProvider` inside a `"use client"` boundary.
+- In Astro, hydrate interactive `dil-ui` trees via `@astrojs/react` islands (`client:load` or `client:visible`).
+- When wrapping `Button` inside `DialogTrigger`, `DialogClose`, `PopoverTrigger`, or `TooltipTrigger`, pass `asChild` to avoid nested `<button>` elements.
