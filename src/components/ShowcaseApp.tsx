@@ -47,12 +47,16 @@ import {
 } from "dil-ui";
 
 import {
+  COMPONENT_DOCS,
+} from "../lib/component-docs";
+import {
   MODE_OPTIONS,
   PRESET_META,
   evaluateTerminalCommand,
   type ModeOption,
   type PresetId,
 } from "../lib/showcase-data";
+import { usePersistedTheme } from "./ShowcaseShell";
 
 const CAROUSEL_SLIDES: MediaCarouselItem[] = [
   {
@@ -120,6 +124,7 @@ function ShowcaseInner({
     { href: "#forms", label: "Forms" },
     { href: "#overlays", label: "Overlays" },
     { href: "#effects", label: "Effects" },
+    { href: "/components", label: "API Docs" },
     { href: "/isolation", label: "CSS Isolation" },
   ];
 
@@ -226,6 +231,9 @@ function ShowcaseInner({
                     {copiedInstall ? "Copied" : "Copy"}
                   </Button>
                 </div>
+                <Button as="a" href="/components" variant="primary" size="md">
+                  Browse API Docs ({COMPONENT_DOCS.length})
+                </Button>
                 <Button as="a" href="/isolation" variant="outline" size="md">
                   Inspect CSS Isolation
                 </Button>
@@ -350,13 +358,26 @@ function ShowcaseInner({
 
         {/* Section 2: Actions, Badges, Alerts */}
         <section id="actions" className="scroll-mt-24 space-y-6">
-          <div className="space-y-1">
-            <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
-              02 · Actions &amp; Semantic Status
-            </p>
-            <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
-              Button, IconButton, Badge &amp; Alert
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
+                02 · Actions &amp; Semantic Status
+              </p>
+              <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
+                Button, IconButton, Badge &amp; Alert
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button as="a" href="/components/button" variant="outline" size="xs">
+                Button API &rarr;
+              </Button>
+              <Button as="a" href="/components/badge" variant="outline" size="xs">
+                Badge API &rarr;
+              </Button>
+              <Button as="a" href="/components/alert" variant="outline" size="xs">
+                Alert API &rarr;
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
@@ -425,13 +446,26 @@ function ShowcaseInner({
 
         {/* Section 3: MediaCarousel, Accordion, Timeline */}
         <section id="media" className="scroll-mt-24 space-y-6">
-          <div className="space-y-1">
-            <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
-              03 · Media &amp; Data Display
-            </p>
-            <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
-              MediaCarousel, Accordion &amp; Timeline
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
+                03 · Media &amp; Data Display
+              </p>
+              <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
+                MediaCarousel, Accordion &amp; Timeline
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button as="a" href="/components/media-carousel" variant="outline" size="xs">
+                MediaCarousel API &rarr;
+              </Button>
+              <Button as="a" href="/components/accordion" variant="outline" size="xs">
+                Accordion API &rarr;
+              </Button>
+              <Button as="a" href="/components/timeline" variant="outline" size="xs">
+                Timeline API &rarr;
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
@@ -525,13 +559,26 @@ function ShowcaseInner({
 
         {/* Section 4: Forms */}
         <section id="forms" className="scroll-mt-24 space-y-6">
-          <div className="space-y-1">
-            <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
-              04 · Form Primitives
-            </p>
-            <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
-              Inputs, Select, Slider, FileInput &amp; Progress
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
+                04 · Form Primitives
+              </p>
+              <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
+                Inputs, Select, Slider, FileInput &amp; Progress
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button as="a" href="/components/input" variant="outline" size="xs">
+                Input API &rarr;
+              </Button>
+              <Button as="a" href="/components/slider" variant="outline" size="xs">
+                Slider API &rarr;
+              </Button>
+              <Button as="a" href="/components/file-input" variant="outline" size="xs">
+                FileInput API &rarr;
+              </Button>
+            </div>
           </div>
 
           <Card padding="lg" className="grid gap-6 md:grid-cols-2">
@@ -628,13 +675,26 @@ function ShowcaseInner({
 
         {/* Section 5: Overlays & Feedback */}
         <section id="overlays" className="scroll-mt-24 space-y-6">
-          <div className="space-y-1">
-            <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
-              05 · Portals &amp; Loading States
-            </p>
-            <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
-              Dialog, Popover, Tooltip, Spinner &amp; Skeleton
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
+                05 · Portals &amp; Loading States
+              </p>
+              <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
+                Dialog, Popover, Tooltip, Spinner &amp; Skeleton
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button as="a" href="/components/dialog" variant="outline" size="xs">
+                Dialog API &rarr;
+              </Button>
+              <Button as="a" href="/components/popover" variant="outline" size="xs">
+                Popover API &rarr;
+              </Button>
+              <Button as="a" href="/components/tooltip" variant="outline" size="xs">
+                Tooltip API &rarr;
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -719,13 +779,23 @@ function ShowcaseInner({
 
         {/* Section 6: Effects */}
         <section id="effects" className="scroll-mt-24 space-y-6">
-          <div className="space-y-1">
-            <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
-              06 · Interactive Effects
-            </p>
-            <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
-              Terminal &amp; Typewriter
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
+                06 · Interactive Effects
+              </p>
+              <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
+                Terminal &amp; Typewriter
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button as="a" href="/components/terminal" variant="outline" size="xs">
+                Terminal API &rarr;
+              </Button>
+              <Button as="a" href="/components/typewriter" variant="outline" size="xs">
+                Typewriter API &rarr;
+              </Button>
+            </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -766,7 +836,13 @@ function ShowcaseInner({
             Built with <strong>Astro 5</strong> + <strong>React 19</strong>{" "}
             consuming <code className="showcase-mono">dil-ui@1.0.0</code> from npm.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/components"
+              className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
+            >
+              Component API Docs
+            </a>
             <a
               href="/llms.txt"
               className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
@@ -795,8 +871,7 @@ function ShowcaseInner({
 }
 
 export default function ShowcaseApp() {
-  const [preset, setPreset] = useState<PresetId>("editorial");
-  const [mode, setMode] = useState<ModeOption>("system");
+  const { preset, mode, setPreset, setMode } = usePersistedTheme();
 
   return (
     <ThemeProvider theme={preset} mode={mode}>
