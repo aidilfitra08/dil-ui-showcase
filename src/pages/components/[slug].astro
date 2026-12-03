@@ -1,0 +1,25 @@
+---
+import ComponentDocApp from "../../components/ComponentDocApp";
+import Layout from "../../layouts/Layout.astro";
+import { COMPONENT_DOCS, type ComponentDocSpec } from "../../lib/component-docs";
+
+export function getStaticPaths() {
+  return COMPONENT_DOCS.map((doc) => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: ComponentDocSpec;
+}
+
+const { doc } = Astro.props;
+---
+
+<Layout
+  title={`${doc.name} API & Playground — dil-ui 1.0.0`}
+  description={doc.summary}
+>
+  <ComponentDocApp slug={doc.slug} client:load />
+</Layout>
