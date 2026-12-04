@@ -880,6 +880,45 @@ export const EXTRA_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
       return `${importLine(["PatternBackground"])}\n\nexport function Example() {\n  return (\n    <div className="relative h-40 overflow-hidden rounded-lg border">\n      ${selfClosingTag("PatternBackground", propsStr)}\n    </div>\n  );\n}`;
     },
   },
+  {
+    slug: "surface-overlay",
+    name: "SurfaceOverlay",
+    category: "Effects",
+    summary:
+      "Reduced-motion-safe decorative surface overlay supporting scanlines, precision corner brackets, and radial vignette driven strictly by --dil-* tokens.",
+    imports: ["SurfaceOverlay"],
+    defaultValues: {
+      variant: "corners",
+      tone: "primary",
+      opacity: 0.4,
+      animated: false,
+    },
+    controls: [
+      { type: "select", name: "variant", label: "Variant", options: ["scanlines", "corners", "vignette"] },
+      { type: "select", name: "tone", label: "Corner tone", options: ["primary", "border", "text"] },
+      { type: "range", name: "opacity", label: "Opacity", min: 0.05, max: 0.8, step: 0.05 },
+      { type: "boolean", name: "animated", label: "Animated (scanlines)" },
+    ],
+    props: [
+      { name: "variant", type: '"scanlines" | "corners" | "vignette"', defaultValue: '"scanlines"', description: "Decorative overlay treatment." },
+      { name: "tone", type: '"primary" | "border" | "text"', defaultValue: '"primary"', description: 'Token tone for variant="corners".' },
+      { name: "opacity", type: "number", description: "Layer opacity between 0 and 1." },
+      { name: "cornerSize / cornerThickness / cornerInset", type: "number", defaultValue: "20 / 2 / 12", description: 'Corner bracket geometry in pixels for variant="corners".' },
+      { name: "animated", type: "boolean", defaultValue: "false", description: "Opt-in subtle pulse automatically disabled under prefers-reduced-motion." },
+    ],
+    notes: [
+      'Always renders aria-hidden="true" and pointer-events-none inside a relative parent container.',
+    ],
+    buildSnippet: (values) => {
+      const propsStr = formatJsxProps([
+        { name: "variant", value: values.variant, defaultValue: "scanlines" },
+        { name: "tone", value: values.variant === "corners" ? values.tone : undefined, defaultValue: "primary" },
+        { name: "opacity", value: Number(values.opacity) },
+        { name: "animated", value: values.variant === "scanlines" ? values.animated : undefined, defaultValue: false },
+      ]);
+      return `${importLine(["SurfaceOverlay"])}\n\nexport function Example() {\n  return (\n    <div className="relative h-40 overflow-hidden rounded-lg border">\n      ${selfClosingTag("SurfaceOverlay", propsStr)}\n    </div>\n  );\n}`;
+    },
+  },
 
   // --- Remaining Effects ---
   {

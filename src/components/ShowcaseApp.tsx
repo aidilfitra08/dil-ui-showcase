@@ -60,7 +60,11 @@ import {
   type ModeOption,
   type PresetId,
 } from "../lib/showcase-data";
-import { usePersistedTheme } from "./ShowcaseShell";
+import {
+  LocaleToggle,
+  usePersistedLocale,
+  usePersistedTheme,
+} from "./ShowcaseShell";
 
 const CAROUSEL_SLIDES: MediaCarouselItem[] = [
   {
@@ -84,7 +88,7 @@ const CAROUSEL_SLIDES: MediaCarouselItem[] = [
 ];
 
 const INITIAL_TERMINAL_LINES: TerminalLine[] = [
-  { id: 1, type: "system", text: "dil-ui@1.1.0 interactive console (Astro 5 + React 19)" },
+  { id: 1, type: "system", text: "dil-ui@1.2.0 interactive console (Astro 5 + React 19)" },
   { id: 2, type: "output", text: 'Type "help", "presets", "theme", "version", or "clear".' },
 ];
 
@@ -100,6 +104,7 @@ function ShowcaseInner({
   onModeChange: (next: ModeOption) => void;
 }) {
   const { resolvedMode, tokens } = useTheme();
+  const { locale, setLocale, t } = usePersistedLocale();
   const [menuOpen, setMenuOpen] = useState(false);
   const [copiedInstall, setCopiedInstall] = useState(false);
   const [carouselLoop, setCarouselLoop] = useState(true);
@@ -127,14 +132,14 @@ function ShowcaseInner({
   }, [preset, resolvedMode, tokens]);
 
   const navItems: NeoNavbarItem[] = [
-    { href: "#tokens", label: "Tokens" },
-    { href: "#actions", label: "Actions" },
-    { href: "#media", label: "Media" },
-    { href: "#forms", label: "Forms" },
-    { href: "#overlays", label: "Overlays" },
-    { href: "#effects", label: "Effects" },
-    { href: "/components", label: "API Docs" },
-    { href: "/isolation", label: "CSS Isolation" },
+    { href: "#tokens", label: t.navTokens },
+    { href: "#actions", label: t.navActions },
+    { href: "#media", label: t.navMedia },
+    { href: "#forms", label: t.navForms },
+    { href: "#overlays", label: t.navOverlays },
+    { href: "#effects", label: t.navEffects },
+    { href: "/components", label: t.navApiDocs },
+    { href: "/isolation", label: t.navIsolation },
   ];
 
   const handleCopyInstall = async () => {
@@ -192,11 +197,18 @@ function ShowcaseInner({
                 dil-ui
               </span>
               <span className="text-xs font-medium text-[var(--dil-color-muted-text)]">
-                v1.1.0
+                v1.2.0
               </span>
             </a>
           }
           items={navItems}
+          actions={
+            <LocaleToggle
+              locale={locale}
+              onChange={setLocale}
+              label={t.languageLabel}
+            />
+          }
           menuLabel="Toggle navigation menu"
           menuOpen={menuOpen}
           onMenuOpenChange={setMenuOpen}
@@ -210,21 +222,19 @@ function ShowcaseInner({
           <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
             <div className="min-w-0 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="primary">dil-ui@1.1.0</Badge>
-                <Badge variant="success">Astro 5 + React 19 Verified</Badge>
-                <Badge variant="outline">WCAG AA ≥ 4.5:1</Badge>
+                <Badge variant="primary">dil-ui@1.2.0</Badge>
+                <Badge variant="success">6 WCAG AA Presets</Badge>
+                <Badge variant="outline">EN / ID i18n</Badge>
               </div>
               <h1 className="showcase-heading text-4xl font-bold tracking-tight sm:text-5xl">
-                Multi-theme React 19 primitives, zero host CSS leaks.
+                {t.heroTitle}
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-[var(--dil-color-muted-text)] sm:text-lg">
-                This standalone Astro application installs{" "}
+                {t.heroSubtitlePrefix}{" "}
                 <code className="showcase-mono rounded bg-[var(--dil-color-surface-subtle)] px-1.5 py-0.5 text-sm text-[var(--dil-color-text)]">
-                  dil-ui@1.1.0
+                  dil-ui@1.2.0
                 </code>{" "}
-                directly from npm—showcasing all {COMPONENT_DOCS.length} components,
-                SSR token output, scoped styles, zero-HTML rich text, hardened pickers,
-                and AI-ready <code className="showcase-mono">llms.txt</code> docs.
+                {t.heroSubtitleSuffix}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -237,14 +247,14 @@ function ShowcaseInner({
                     size="xs"
                     onClick={handleCopyInstall}
                   >
-                    {copiedInstall ? "Copied" : "Copy"}
+                    {copiedInstall ? t.copiedLabel : t.copyLabel}
                   </Button>
                 </div>
                 <Button as="a" href="/components" variant="primary" size="md">
-                  Browse API Docs ({COMPONENT_DOCS.length})
+                  {t.heroBrowseDocs} ({COMPONENT_DOCS.length})
                 </Button>
                 <Button as="a" href="/isolation" variant="outline" size="md">
-                  Inspect CSS Isolation
+                  {t.heroInspectIsolation}
                 </Button>
               </div>
             </div>
@@ -252,7 +262,7 @@ function ShowcaseInner({
             <Card padding="lg" className="min-w-0 space-y-5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="showcase-heading text-lg font-bold">
-                  Live Theme Controls
+                  {t.themeControlsTitle}
                 </h2>
                 <Badge variant="secondary">
                   {preset} · {resolvedMode}
@@ -260,10 +270,10 @@ function ShowcaseInner({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="showcase-preset-select">Theme Preset</Label>
+                <Label htmlFor="showcase-preset-select">{t.themePresetLabel}</Label>
                 <Select
                   id="showcase-preset-select"
-                  aria-label="Theme preset"
+                  aria-label={t.themePresetLabel}
                   value={preset}
                   onChange={(event) =>
                     onPresetChange(event.target.value as PresetId)
@@ -279,7 +289,7 @@ function ShowcaseInner({
 
               <div className="space-y-2">
                 <span className="block text-sm font-medium text-[var(--dil-color-text)]">
-                  Color Mode
+                  {t.colorModeLabel}
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   {MODE_OPTIONS.map((option) => (
@@ -291,7 +301,11 @@ function ShowcaseInner({
                       aria-pressed={mode === option}
                       onClick={() => onModeChange(option)}
                     >
-                      {option[0].toUpperCase() + option.slice(1)}
+                      {option === "system"
+                        ? t.modeSystem
+                        : option === "light"
+                          ? t.modeLight
+                          : t.modeDark}
                     </Button>
                   ))}
                 </div>
@@ -565,6 +579,12 @@ function ShowcaseInner({
                     title="1.1.0 — Zero-HTML RichText Suite & Hardened Data Entry Pickers"
                     timestamp="Dec 2026"
                     description="Added RichText, RichTextEditor, pure parser/validator utilities, and hardened all 8 date/time/combobox pickers."
+                  />
+                  <TimelineItem
+                    status="completed"
+                    title="1.2.0 — Minimal & Nordic Presets, SurfaceOverlay & Server-Safe Subpath"
+                    timestamp="Dec 2026"
+                    description="Added 2 new WCAG AA presets (6 total), SurfaceOverlay, Avatar sizing fix, and zero-React dil-ui/rich-text subpath."
                   />
                 </Timeline>
               </Card>
@@ -872,7 +892,7 @@ function ShowcaseInner({
               <div className="space-y-3">
                 <Badge variant="outline">Intrinsic ch width</Badge>
                 <div className="showcase-mono text-xl font-bold text-[var(--dil-color-primary-text)]">
-                  <Typewriter text="dil-ui@1.1.0 ready" />
+                  <Typewriter text="dil-ui@1.2.0 ready" />
                 </div>
                 <p className="text-sm text-[var(--dil-color-muted-text)]">
                   Typewriter computes its own intrinsic character width natively —
@@ -890,8 +910,9 @@ function ShowcaseInner({
       <footer className="border-t border-[var(--dil-color-border)] bg-[var(--dil-color-surface-subtle)] py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[var(--dil-color-muted-text)] sm:px-6">
           <p>
-            Built with <strong>Astro 5</strong> + <strong>React 19</strong>{" "}
-            consuming <code className="showcase-mono">dil-ui@1.1.0</code> from npm.
+            {t.footerBuiltWith} <strong>Astro 5</strong> +{" "}
+            <strong>React 19</strong> {t.footerConsuming}{" "}
+            <code className="showcase-mono">dil-ui@1.2.0</code> {t.footerFromNpm}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a

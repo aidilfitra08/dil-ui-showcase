@@ -1,5 +1,7 @@
 export const PRESET_IDS = [
   "editorial",
+  "minimal",
+  "nordic",
   "neobrutalism",
   "glassmorphism",
   "retroterminal",
@@ -20,6 +22,18 @@ export const PRESET_META: ReadonlyArray<PresetMeta> = [
     label: "Editorial",
     tagline: "Warm alabaster paper, charcoal ink, hairline borders, and serif headings.",
     vibe: "Swiss / Publication",
+  },
+  {
+    id: "minimal",
+    label: "Minimal",
+    tagline: "Monochrome zinc & slate surfaces with sharp ink contrast and clean hairline borders.",
+    vibe: "SaaS / Developer",
+  },
+  {
+    id: "nordic",
+    label: "Nordic",
+    tagline: "Calm stone-mist surfaces, deep spruce primary, warm clay secondary, and soft radii.",
+    vibe: "Forest / Calm",
   },
   {
     id: "neobrutalism",
@@ -72,7 +86,7 @@ export function evaluateTerminalCommand(
     case "version":
       return {
         clear: false,
-        output: "dil-ui@1.1.0 running inside Astro 5 + React 19 islands",
+        output: "dil-ui@1.2.0 running inside Astro 5 + React 19 islands",
       };
     case "presets":
       return {

@@ -34,6 +34,7 @@ import {
   RichText,
   RichTextEditor,
   Skeleton,
+  SurfaceOverlay,
   Switch,
   TextArea,
   TextHover,
@@ -49,6 +50,8 @@ import {
   type LoadingBarVariant,
   type PatternVariant,
   type SkeletonVariant,
+  type SurfaceOverlayTone,
+  type SurfaceOverlayVariant,
   type TimeRangeValue,
   type ToastVariant,
 } from "dil-ui";
@@ -450,6 +453,21 @@ export default function ComponentPreviewExtra({
           />
           <Badge variant="primary" className="relative z-10">
             {String(values.variant)} pattern
+          </Badge>
+        </div>
+      );
+
+    case "surface-overlay":
+      return (
+        <div className="relative flex h-40 w-full max-w-md items-center justify-center overflow-hidden rounded-[var(--dil-radius-md)] border border-[var(--dil-color-border)] bg-[var(--dil-color-surface)]">
+          <SurfaceOverlay
+            variant={String(values.variant) as SurfaceOverlayVariant}
+            tone={String(values.tone) as SurfaceOverlayTone}
+            opacity={Number(values.opacity) || 0.4}
+            animated={Boolean(values.animated)}
+          />
+          <Badge variant="primary" className="relative z-10">
+            {String(values.variant)} overlay
           </Badge>
         </div>
       );
