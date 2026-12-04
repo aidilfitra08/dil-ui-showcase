@@ -57,6 +57,7 @@
 - `Card`: `padding` = `"none" | "sm" | "md" | "lg"`; automatically applies `--dil-effect-backdrop-blur`.
 - `Badge`: `variant` = `"primary" | "secondary" | "outline" | "success" | "warning" | "danger"`.
 - `MediaCarousel`: keyboard- & touch-accessible gallery (`ArrowLeft`, `ArrowRight`, `Home`, `End`); props: `items: { id?, src, alt, caption? }[]`, `label`, `defaultIndex`, `index`, `onIndexChange`, `loop`, `showIndicators`, `showCounter`, `renderSlide` (for Next.js `<Image>` or custom media), `previousLabel`, `nextLabel`.
+- `RichText`: zero-HTML formatted-text AST renderer (`**bold**`, `*italic*`, `` `code` ``, allowlisted `[label](url)`, bullet/ordered lists); props: `content`, `inline`, `allowedProtocols`, `openLinksInNewTab`. Also exports pure utilities: `sanitizeSafeUrl`, `parseRichTextInline`, `parseRichTextBlocks`, `extractRichTextLinks`, `validateRichText`, `stripRichTextSyntax`.
 - `Avatar`: `src`, `alt`, `fallback`.
 - `List`, `ListItem`: semantic lists with marker/spacing options.
 - `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableEmptyContent`, `DataTable`: styled tables & sortable/paginated `DataTable`.
@@ -72,6 +73,7 @@
 
 ### Forms & Data Entry
 - `Label`, `Input`, `TextArea`, `Select` (`options?: string[]` or `<option>` children), `Checkbox`, `Radio`, `Switch`.
+- `RichTextEditor`: accessible zero-HTML formatted-text editor with toolbar (`Ctrl/Cmd+B/I/E/K`), Write/Preview toggle, optional `allowLists`, `inlinePreview`, `maxLength`, `allowedProtocols`, and live unsafe-URL `Alert`.
 - `Slider`: `value`/`defaultValue` (`number[]`), `min`, `max`, `step`, `onValueChange`, `onValueCommit`.
 - `FileInput`: `label`, `multiple`, `maxFiles` (enforced for picker and drag-and-drop), `helperText`, `errorMessage`, `onFilesChange`, `showPreview`.
 - Pickers: `Combobox`, `MultiSelect`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `MonthPicker`, `TimePicker`, `TimeRangePicker`.

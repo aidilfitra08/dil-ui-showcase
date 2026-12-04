@@ -1,3 +1,4 @@
+import { EXTRA_COMPONENT_DOCS } from "./component-docs-extra.ts";
 import {
   MODE_OPTIONS,
   isPresetId,
@@ -8,6 +9,7 @@ import {
 export const COMPONENT_CATEGORIES = [
   "Actions",
   "Data Display",
+  "Data Entry",
   "Feedback",
   "Forms",
   "Navigation & Overlays",
@@ -115,7 +117,7 @@ function selfClosingTag(tag: string, propsStr: string): string {
   return propsStr ? `<${tag} ${propsStr} />` : `<${tag} />`;
 }
 
-export const COMPONENT_DOCS: readonly ComponentDocSpec[] = [
+const CORE_COMPONENT_DOCS: readonly ComponentDocSpec[] = [
   {
     slug: "button",
     name: "Button",
@@ -1247,6 +1249,11 @@ export const COMPONENT_DOCS: readonly ComponentDocSpec[] = [
       return `${importLine(["Typewriter"])}\n\nexport function Example() {\n  return ${selfClosingTag("Typewriter", propsStr)};\n}`;
     },
   },
+];
+
+export const COMPONENT_DOCS: readonly ComponentDocSpec[] = [
+  ...CORE_COMPONENT_DOCS,
+  ...EXTRA_COMPONENT_DOCS,
 ];
 
 export function getComponentDoc(slug: string): ComponentDocSpec | undefined {

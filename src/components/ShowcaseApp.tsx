@@ -9,6 +9,8 @@ import {
   Button,
   Card,
   Checkbox,
+  Combobox,
+  DatePicker,
   Dialog,
   DialogClose,
   DialogContent,
@@ -20,11 +22,13 @@ import {
   Input,
   Label,
   MediaCarousel,
+  MultiSelect,
   NeoNavbar,
   Popover,
   PopoverContent,
   PopoverTrigger,
   Progress,
+  RichTextEditor,
   Select,
   Skeleton,
   Slider,
@@ -80,7 +84,7 @@ const CAROUSEL_SLIDES: MediaCarouselItem[] = [
 ];
 
 const INITIAL_TERMINAL_LINES: TerminalLine[] = [
-  { id: 1, type: "system", text: "dil-ui@1.0.0 interactive console (Astro 5 + React 19)" },
+  { id: 1, type: "system", text: "dil-ui@1.1.0 interactive console (Astro 5 + React 19)" },
   { id: 2, type: "output", text: 'Type "help", "presets", "theme", "version", or "clear".' },
 ];
 
@@ -103,6 +107,11 @@ function ShowcaseInner({
   const [selectedFramework, setSelectedFramework] = useState("Astro 5 + React 19");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [strictContrast, setStrictContrast] = useState(true);
+  const [comboFramework, setComboFramework] = useState("Astro 5");
+  const [releaseDate, setReleaseDate] = useState("2026-12-04");
+  const [richNotes, setRichNotes] = useState(
+    "Ship **safe** *formatted* copy with `dil-ui@1.1.0` and [API docs](/components/rich-text).",
+  );
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalLines, setTerminalLines] = useState<TerminalLine[]>(
     INITIAL_TERMINAL_LINES,
@@ -183,7 +192,7 @@ function ShowcaseInner({
                 dil-ui
               </span>
               <span className="text-xs font-medium text-[var(--dil-color-muted-text)]">
-                v1.0.0
+                v1.1.0
               </span>
             </a>
           }
@@ -201,7 +210,7 @@ function ShowcaseInner({
           <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
             <div className="min-w-0 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="primary">dil-ui@1.0.0</Badge>
+                <Badge variant="primary">dil-ui@1.1.0</Badge>
                 <Badge variant="success">Astro 5 + React 19 Verified</Badge>
                 <Badge variant="outline">WCAG AA ≥ 4.5:1</Badge>
               </div>
@@ -211,11 +220,11 @@ function ShowcaseInner({
               <p className="max-w-2xl text-base leading-relaxed text-[var(--dil-color-muted-text)] sm:text-lg">
                 This standalone Astro application installs{" "}
                 <code className="showcase-mono rounded bg-[var(--dil-color-surface-subtle)] px-1.5 py-0.5 text-sm text-[var(--dil-color-text)]">
-                  dil-ui@1.0.0
+                  dil-ui@1.1.0
                 </code>{" "}
-                directly from npm—showcasing SSR token output, scoped styles, portals,
-                AI-ready <code className="showcase-mono">llms.txt</code> docs, and
-                keyboard accessibility outside Next.js.
+                directly from npm—showcasing all {COMPONENT_DOCS.length} components,
+                SSR token output, scoped styles, zero-HTML rich text, hardened pickers,
+                and AI-ready <code className="showcase-mono">llms.txt</code> docs.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -432,7 +441,7 @@ function ShowcaseInner({
                 Informational status updates render with polite announcement semantics.
               </Alert>
               <Alert variant="success" title="Success · role=status">
-                dil-ui@1.0.0 installed cleanly from npm with full TypeScript types.
+                dil-ui@1.1.0 installed cleanly from npm with full TypeScript types.
               </Alert>
               <Alert variant="warning" title="Warning · role=alert">
                 Remember to import dil-ui/styles.css once in your root layout.
@@ -551,32 +560,38 @@ function ShowcaseInner({
                     timestamp="Dec 2026"
                     description="Verified in Next.js 16 and Astro 5, shipping AI-readable llms.txt and stable React 19 primitives."
                   />
+                  <TimelineItem
+                    status="completed"
+                    title="1.1.0 — Zero-HTML RichText Suite & Hardened Data Entry Pickers"
+                    timestamp="Dec 2026"
+                    description="Added RichText, RichTextEditor, pure parser/validator utilities, and hardened all 8 date/time/combobox pickers."
+                  />
                 </Timeline>
               </Card>
             </div>
           </div>
         </section>
 
-        {/* Section 4: Forms */}
+        {/* Section 4: Forms & Data Entry */}
         <section id="forms" className="scroll-mt-24 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="space-y-1">
               <p className="showcase-mono text-xs font-semibold uppercase tracking-widest text-[var(--dil-color-primary-text)]">
-                04 · Form Primitives
+                04 · Forms, Rich Text &amp; Data Entry
               </p>
               <h2 className="showcase-heading text-2xl font-bold sm:text-3xl">
-                Inputs, Select, Slider, FileInput &amp; Progress
+                Inputs, RichTextEditor, Combobox, DatePicker &amp; Slider
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button as="a" href="/components/input" variant="outline" size="xs">
-                Input API &rarr;
+              <Button as="a" href="/components/rich-text-editor" variant="outline" size="xs">
+                RichTextEditor API &rarr;
               </Button>
-              <Button as="a" href="/components/slider" variant="outline" size="xs">
-                Slider API &rarr;
+              <Button as="a" href="/components/combobox" variant="outline" size="xs">
+                Combobox API &rarr;
               </Button>
-              <Button as="a" href="/components/file-input" variant="outline" size="xs">
-                FileInput API &rarr;
+              <Button as="a" href="/components/date-picker" variant="outline" size="xs">
+                DatePicker API &rarr;
               </Button>
             </div>
           </div>
@@ -612,7 +627,38 @@ function ShowcaseInner({
                 <TextArea
                   id="demo-notes"
                   rows={3}
-                  defaultValue="Running dil-ui@1.0.0 public exports and CSS isolation in Astro."
+                  defaultValue="Running dil-ui@1.1.0 public exports and CSS isolation in Astro."
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="demo-combobox">Combobox</Label>
+                  <Combobox
+                    id="demo-combobox"
+                    options={["Astro 5", "Next.js 16", "Vite 8", "Remix"]}
+                    value={comboFramework}
+                    onChange={(event) => setComboFramework(event.target.value)}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="demo-datepicker">DatePicker</Label>
+                  <DatePicker
+                    id="demo-datepicker"
+                    value={releaseDate}
+                    onChange={(event) => setReleaseDate(event.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="block text-sm font-medium text-[var(--dil-color-text)]">
+                  MultiSelect
+                </span>
+                <MultiSelect
+                  options={["React 19", "TypeScript", "Astro 5", "Tailwind v4"]}
+                  defaultValue={["React 19", "Astro 5"]}
+                  searchable
                 />
               </div>
             </div>
@@ -668,6 +714,17 @@ function ShowcaseInner({
                   />
                   <span>Enforce WCAG AA</span>
                 </label>
+              </div>
+
+              <div className="space-y-1.5 pt-2">
+                <Label htmlFor="demo-rich-text">RichTextEditor (Zero-HTML)</Label>
+                <RichTextEditor
+                  id="demo-rich-text"
+                  value={richNotes}
+                  onChange={setRichNotes}
+                  rows={3}
+                  maxLength={300}
+                />
               </div>
             </div>
           </Card>
@@ -815,7 +872,7 @@ function ShowcaseInner({
               <div className="space-y-3">
                 <Badge variant="outline">Intrinsic ch width</Badge>
                 <div className="showcase-mono text-xl font-bold text-[var(--dil-color-primary-text)]">
-                  <Typewriter text="dil-ui@1.0.0 ready" />
+                  <Typewriter text="dil-ui@1.1.0 ready" />
                 </div>
                 <p className="text-sm text-[var(--dil-color-muted-text)]">
                   Typewriter computes its own intrinsic character width natively —
@@ -834,7 +891,7 @@ function ShowcaseInner({
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[var(--dil-color-muted-text)] sm:px-6">
           <p>
             Built with <strong>Astro 5</strong> + <strong>React 19</strong>{" "}
-            consuming <code className="showcase-mono">dil-ui@1.0.0</code> from npm.
+            consuming <code className="showcase-mono">dil-ui@1.1.0</code> from npm.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a

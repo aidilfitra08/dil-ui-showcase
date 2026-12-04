@@ -36,8 +36,8 @@ export default function ComponentsIndexApp() {
             Component API &amp; Interactive Playgrounds
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[var(--dil-color-muted-text)]">
-            Explore every core <code className="showcase-mono">dil-ui@1.0.0</code>{" "}
-            component with live prop controls, copy-ready TSX snippets, and typed
+            Explore all {COMPONENT_DOCS.length} <code className="showcase-mono">dil-ui@1.1.0</code>{" "}
+            components with live prop controls, copy-ready TSX snippets, and typed
             API tables across all four built-in themes.
           </p>
         </section>

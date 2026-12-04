@@ -182,7 +182,7 @@ export default function ShowcaseShell({
                   dil-ui
                 </span>
                 <span className="text-xs font-medium text-[var(--dil-color-muted-text)]">
-                  v1.0.0
+                  v1.1.0
                 </span>
               </a>
             }
@@ -209,7 +209,7 @@ export default function ShowcaseShell({
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[var(--dil-color-muted-text)] sm:px-6">
             <p>
               Built with <strong>Astro 5</strong> + <strong>React 19</strong>{" "}
-              consuming <code className="showcase-mono">dil-ui@1.0.0</code> from
+              consuming <code className="showcase-mono">dil-ui@1.1.0</code> from
               npm.
             </p>
             <div className="flex flex-wrap items-center gap-4">
