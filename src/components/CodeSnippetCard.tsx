@@ -5,12 +5,16 @@ interface CodeSnippetCardProps {
   title?: string;
   language?: string;
   code: string;
+  copyLabel?: string;
+  copiedLabel?: string;
 }
 
 export default function CodeSnippetCard({
   title = "TSX Usage",
   language = "tsx",
   code,
+  copyLabel = "Copy TSX",
+  copiedLabel = "Copied!",
 }: CodeSnippetCardProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -51,7 +55,7 @@ export default function CodeSnippetCard({
           onClick={handleCopy}
           aria-live="polite"
         >
-          {copied ? "Copied!" : "Copy TSX"}
+          {copied ? copiedLabel : copyLabel}
         </Button>
       </div>
 

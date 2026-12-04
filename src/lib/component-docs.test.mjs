@@ -51,6 +51,7 @@ test("COMPONENT_DOCS defines full dil-ui@1.1.0 catalog including RichText, RichT
     "toast",
     "counter",
     "marquee",
+    "surface-overlay",
   ]) {
     assert.ok(slugs.has(requiredSlug), `missing required component doc: ${requiredSlug}`);
   }

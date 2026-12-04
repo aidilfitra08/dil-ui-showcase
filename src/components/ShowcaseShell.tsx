@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import {
   Badge,
   Button,
@@ -15,6 +15,16 @@ import {
   parseStoredThemePreference,
   type StoredThemePreference,
 } from "../lib/component-docs";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_STORAGE_KEY,
+  SUPPORTED_LOCALES,
+  getShowcaseMessages,
+  parseStoredLocale,
+  resolveLocaleFromSearch,
+  type ShowcaseLocale,
+  type ShowcaseMessages,
+} from "../lib/i18n";
 import {
   MODE_OPTIONS,
   PRESET_META,
@@ -63,6 +73,82 @@ export function usePersistedTheme() {
   };
 }
 
+export function usePersistedLocale() {
+  const [locale, setLocaleState] = useState<ShowcaseLocale>(DEFAULT_LOCALE);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const fromUrl = resolveLocaleFromSearch(window.location.search);
+      const initial =
+        fromUrl ?? parseStoredLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
+      setLocaleState(initial);
+    } catch {
+      setLocaleState(DEFAULT_LOCALE);
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.lang = locale;
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // Ignore storage write failures.
+    }
+  }, [locale, hydrated]);
+
+  return {
+    locale,
+    setLocale: setLocaleState,
+    t: getShowcaseMessages(locale),
+  };
+}
+
+interface ShowcaseLocaleContextValue {
+  locale: ShowcaseLocale;
+  setLocale: (next: ShowcaseLocale) => void;
+  t: ShowcaseMessages;
+}
+
+const ShowcaseLocaleContext = createContext<ShowcaseLocaleContextValue>({
+  locale: DEFAULT_LOCALE,
+  setLocale: () => {},
+  t: getShowcaseMessages(DEFAULT_LOCALE),
+});
+
+export function useShowcaseLocale() {
+  return useContext(ShowcaseLocaleContext);
+}
+
+export function LocaleToggle({
+  locale,
+  onChange,
+  label = "Language",
+}: {
+  locale: ShowcaseLocale;
+  onChange: (next: ShowcaseLocale) => void;
+  label?: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className="inline-flex items-center gap-1">
+      {SUPPORTED_LOCALES.map((code) => (
+        <Button
+          key={code}
+          type="button"
+          size="xs"
+          variant={locale === code ? "primary" : "outline"}
+          aria-pressed={locale === code}
+          onClick={() => onChange(code)}
+        >
+          {code.toUpperCase()}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
 function DocumentThemeSync({ preset }: { preset: PresetId }) {
   const { resolvedMode, tokens } = useTheme();
 
@@ -89,6 +175,13 @@ function ThemeToolbar({
   onModeChange: (next: ModeOption) => void;
 }) {
   const { resolvedMode } = useTheme();
+  const { locale, setLocale, t } = useShowcaseLocale();
+
+  const modeLabels: Record<ModeOption, string> = {
+    system: t.modeSystem,
+    light: t.modeLight,
+    dark: t.modeDark,
+  };
 
   return (
     <div className="border-b border-[var(--dil-color-border)] bg-[var(--dil-color-surface-subtle)]">
@@ -97,14 +190,12 @@ function ThemeToolbar({
           <Badge variant="secondary">
             {preset} · {resolvedMode}
           </Badge>
-          <span className="hidden sm:inline">
-            Theme selection persists across all documentation pages.
-          </span>
+          <span className="hidden md:inline">{t.themePersistHint}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Select
-            aria-label="Theme preset"
+            aria-label={t.themePresetLabel}
             value={preset}
             onChange={(event) => onPresetChange(event.target.value as PresetId)}
             className="w-auto min-w-[10.5rem] py-1 text-xs"
@@ -118,7 +209,7 @@ function ThemeToolbar({
 
           <div
             role="group"
-            aria-label="Color mode"
+            aria-label={t.colorModeLabel}
             className="inline-flex items-center gap-1"
           >
             {MODE_OPTIONS.map((option) => (
@@ -130,10 +221,12 @@ function ThemeToolbar({
                 aria-pressed={mode === option}
                 onClick={() => onModeChange(option)}
               >
-                {option[0].toUpperCase() + option.slice(1)}
+                {modeLabels[option]}
               </Button>
             ))}
           </div>
+
+          <LocaleToggle locale={locale} onChange={setLocale} label={t.languageLabel} />
         </div>
       </div>
     </div>
@@ -154,101 +247,106 @@ export default function ShowcaseShell({
   children,
 }: ShowcaseShellProps) {
   const { preset, mode, setPreset, setMode } = usePersistedTheme();
+  const localeState = usePersistedLocale();
+  const { t } = localeState;
   const [menuOpen, setMenuOpen] = useState(false);
 
   const items: NeoNavbarItem[] = navItems ?? [
-    { href: "/", label: "Overview", active: activeNav === "overview" },
+    { href: "/", label: t.navOverview, active: activeNav === "overview" },
     {
       href: "/components",
-      label: "Components",
+      label: t.navComponents,
       active: activeNav === "components",
     },
-    { href: "/isolation", label: "CSS Isolation" },
+    { href: "/isolation", label: t.navIsolation },
     { href: "/llms.txt", label: "llms.txt" },
   ];
 
   return (
-    <ThemeProvider theme={preset} mode={mode}>
-      <DocumentThemeSync preset={preset} />
-      <div className="showcase-shell flex min-h-screen flex-col">
-        <header className="sticky top-0 z-40 border-b border-[var(--dil-color-border)] bg-[var(--dil-color-overlay)] backdrop-blur-md">
-          <NeoNavbar
-            brand={
-              <a
-                href="/"
-                className="showcase-mono inline-flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--dil-color-text)] no-underline"
-              >
-                <span className="rounded-[var(--dil-radius-xs)] bg-[var(--dil-color-primary)] px-2 py-0.5 text-sm text-[var(--dil-color-primary-foreground)]">
-                  dil-ui
-                </span>
-                <span className="text-xs font-medium text-[var(--dil-color-muted-text)]">
-                  v1.1.0
-                </span>
-              </a>
-            }
-            items={items}
-            menuLabel="Toggle navigation menu"
-            menuOpen={menuOpen}
-            onMenuOpenChange={setMenuOpen}
-            className="mx-auto max-w-6xl px-4 sm:px-6"
-          />
-        </header>
+    <ShowcaseLocaleContext.Provider value={localeState}>
+      <ThemeProvider theme={preset} mode={mode}>
+        <DocumentThemeSync preset={preset} />
+        <div className="showcase-shell flex min-h-screen flex-col">
+          <header className="sticky top-0 z-40 border-b border-[var(--dil-color-border)] bg-[var(--dil-color-overlay)] backdrop-blur-md">
+            <NeoNavbar
+              brand={
+                <a
+                  href="/"
+                  className="showcase-mono inline-flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--dil-color-text)] no-underline"
+                >
+                  <span className="rounded-[var(--dil-radius-xs)] bg-[var(--dil-color-primary)] px-2 py-0.5 text-sm text-[var(--dil-color-primary-foreground)]">
+                    dil-ui
+                  </span>
+                  <span className="text-xs font-medium text-[var(--dil-color-muted-text)]">
+                    v1.2.0
+                  </span>
+                </a>
+              }
+              items={items}
+              menuLabel="Toggle navigation menu"
+              menuOpen={menuOpen}
+              onMenuOpenChange={setMenuOpen}
+              className="mx-auto max-w-6xl px-4 sm:px-6"
+            />
+          </header>
 
-        {showThemeToolbar ? (
-          <ThemeToolbar
-            preset={preset}
-            mode={mode}
-            onPresetChange={setPreset}
-            onModeChange={setMode}
-          />
-        ) : null}
+          {showThemeToolbar ? (
+            <ThemeToolbar
+              preset={preset}
+              mode={mode}
+              onPresetChange={setPreset}
+              onModeChange={setMode}
+            />
+          ) : null}
 
-        <div className="flex-1">{children}</div>
+          <div className="flex-1">{children}</div>
 
-        <footer className="border-t border-[var(--dil-color-border)] bg-[var(--dil-color-surface-subtle)] py-8">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[var(--dil-color-muted-text)] sm:px-6">
-            <p>
-              Built with <strong>Astro 5</strong> + <strong>React 19</strong>{" "}
-              consuming <code className="showcase-mono">dil-ui@1.1.0</code> from
-              npm.
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="/"
-                className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
-              >
-                Overview
-              </a>
-              <a
-                href="/components"
-                className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
-              >
-                Component Docs
-              </a>
-              <a
-                href="/llms.txt"
-                className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
-              >
-                llms.txt (AI docs)
-              </a>
-              <a
-                href="/isolation"
-                className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
-              >
-                CSS Isolation Proof
-              </a>
-              <a
-                href="https://www.npmjs.com/package/dil-ui"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
-              >
-                npm package
-              </a>
+          <footer className="border-t border-[var(--dil-color-border)] bg-[var(--dil-color-surface-subtle)] py-8">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-[var(--dil-color-muted-text)] sm:px-6">
+              <p>
+                {t.footerBuiltWith} <strong>Astro 5</strong> +{" "}
+                <strong>React 19</strong> {t.footerConsuming}{" "}
+                <code className="showcase-mono">dil-ui@1.2.0</code>{" "}
+                {t.footerFromNpm}
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="/"
+                  className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
+                >
+                  {t.navOverview}
+                </a>
+                <a
+                  href="/components"
+                  className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
+                >
+                  {t.navComponents}
+                </a>
+                <a
+                  href="/llms.txt"
+                  className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
+                >
+                  llms.txt
+                </a>
+                <a
+                  href="/isolation"
+                  className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
+                >
+                  {t.navIsolation}
+                </a>
+                <a
+                  href="https://www.npmjs.com/package/dil-ui"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[var(--dil-color-primary-text)] underline-offset-4 hover:underline"
+                >
+                  npm
+                </a>
+              </div>
             </div>
-          </div>
-        </footer>
-      </div>
-    </ThemeProvider>
+          </footer>
+        </div>
+      </ThemeProvider>
+    </ShowcaseLocaleContext.Provider>
   );
 }

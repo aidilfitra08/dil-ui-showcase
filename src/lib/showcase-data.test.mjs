@@ -7,12 +7,14 @@ import {
   isPresetId,
 } from "./showcase-data.ts";
 
-test("PRESET_META exposes all four dil-ui 1.0.0 built-in presets", () => {
+test("PRESET_META exposes all six dil-ui 1.2.0 built-in presets", () => {
   assert.deepEqual(
     PRESET_META.map((preset) => preset.id),
-    ["editorial", "neobrutalism", "glassmorphism", "retroterminal"],
+    ["editorial", "minimal", "nordic", "neobrutalism", "glassmorphism", "retroterminal"],
   );
   assert.equal(isPresetId("editorial"), true);
+  assert.equal(isPresetId("minimal"), true);
+  assert.equal(isPresetId("nordic"), true);
   assert.equal(isPresetId("unknown"), false);
 });
 
@@ -21,11 +23,11 @@ test("evaluateTerminalCommand handles help, version, presets, theme, clear, and 
   assert.equal(help.clear, false);
   assert.match(help.output, /presets/);
 
-  const version = evaluateTerminalCommand("version", "editorial", "dark");
-  assert.match(version.output, /1\.1\.0/);
+  const version = evaluateTerminalCommand("version", "minimal", "dark");
+  assert.match(version.output, /1\.2\.0/);
 
-  const theme = evaluateTerminalCommand("theme", "neobrutalism", "dark");
-  assert.match(theme.output, /neobrutalism/);
+  const theme = evaluateTerminalCommand("theme", "nordic", "dark");
+  assert.match(theme.output, /nordic/);
   assert.match(theme.output, /dark/);
 
   const cleared = evaluateTerminalCommand("clear", "editorial", "light");
