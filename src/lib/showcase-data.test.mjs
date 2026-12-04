@@ -22,7 +22,7 @@ test("evaluateTerminalCommand handles help, version, presets, theme, clear, and 
   assert.match(help.output, /presets/);
 
   const version = evaluateTerminalCommand("version", "editorial", "dark");
-  assert.match(version.output, /1\.0\.0/);
+  assert.match(version.output, /1\.1\.0/);
 
   const theme = evaluateTerminalCommand("theme", "neobrutalism", "dark");
   assert.match(theme.output, /neobrutalism/);

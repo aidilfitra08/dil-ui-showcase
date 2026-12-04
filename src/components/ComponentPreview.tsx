@@ -51,6 +51,7 @@ import {
 } from "dil-ui";
 
 import type { ControlValues } from "../lib/component-docs";
+import ComponentPreviewExtra from "./ComponentPreviewExtra";
 
 const PREVIEW_SLIDES: MediaCarouselItem[] = [
   {
@@ -506,6 +507,6 @@ export default function ComponentPreview({
       );
 
     default:
-      return null;
+      return <ComponentPreviewExtra slug={slug} values={values} />;
   }
 }

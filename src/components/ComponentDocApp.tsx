@@ -179,7 +179,7 @@ export default function ComponentDocApp({ slug }: { slug: string }) {
 
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="primary">{doc.category}</Badge>
-            <Badge variant="outline">dil-ui@1.0.0</Badge>
+            <Badge variant="outline">dil-ui@1.1.0</Badge>
           </div>
 
           <h1 className="showcase-heading text-3xl font-bold tracking-tight sm:text-4xl">

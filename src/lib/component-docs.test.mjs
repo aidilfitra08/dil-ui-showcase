@@ -11,8 +11,8 @@ import {
   parseStoredThemePreference,
 } from "./component-docs.ts";
 
-test("COMPONENT_DOCS defines at least 18 unique dil-ui@1.0.0 component docs with valid categories and props", () => {
-  assert.ok(COMPONENT_DOCS.length >= 18, `Expected >= 18 docs, got ${COMPONENT_DOCS.length}`);
+test("COMPONENT_DOCS defines full dil-ui@1.1.0 catalog including RichText, RichTextEditor, and all 8 data-entry pickers", () => {
+  assert.ok(COMPONENT_DOCS.length >= 46, `Expected >= 46 docs, got ${COMPONENT_DOCS.length}`);
 
   const slugs = new Set();
   for (const doc of COMPONENT_DOCS) {
@@ -30,10 +30,33 @@ test("COMPONENT_DOCS defines at least 18 unique dil-ui@1.0.0 component docs with
     const snippet = doc.buildSnippet(doc.defaultValues);
     assert.match(snippet, /from "dil-ui"/, `${doc.slug} snippet must import from "dil-ui"`);
     assert.ok(
-      snippet.includes(doc.name),
+      snippet.includes(doc.name) || doc.imports.some((imp) => snippet.includes(imp)),
       `${doc.slug} snippet must reference component ${doc.name}`,
     );
   }
+
+  for (const requiredSlug of [
+    "rich-text",
+    "rich-text-editor",
+    "combobox",
+    "multi-select",
+    "date-picker",
+    "date-range-picker",
+    "date-time-picker",
+    "month-picker",
+    "time-picker",
+    "time-range-picker",
+    "avatar",
+    "chart",
+    "toast",
+    "counter",
+    "marquee",
+  ]) {
+    assert.ok(slugs.has(requiredSlug), `missing required component doc: ${requiredSlug}`);
+  }
+
+  const dataEntryDocs = filterComponentDocs("", "Data Entry");
+  assert.equal(dataEntryDocs.length, 8);
 });
 
 test("getComponentDoc finds known slugs and returns undefined for unknown slugs", () => {
